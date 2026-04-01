@@ -1,0 +1,132 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0a;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.contact-container {
+  background: #111;
+  padding: 30px;
+  border-radius: 20px;
+  width: 350px;
+  box-shadow: 0 0 40px rgba(0,255,255,0.4);
+  text-align: center;
+}
+
+h1 {
+  color: cyan;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background: #1a1a1a;
+  color: white;
+}
+
+textarea {
+  height: 100px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: cyan;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #00bbbb;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+.btn {
+  display: block;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.whatsapp { background: #25D366; }
+.call { background: #007BFF; }
+.email { background: #ff4444; }
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px white;
+}
+
+.map {
+  margin-top: 20px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.map iframe {
+  width: 100%;
+  height: 200px;
+  border: none;
+}
+
+#message {
+  margin-top: 10px;
+  color: lightgreen;
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  font-size: 28px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 0 15px #25D366;
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+.home-button {
+    position: fixed;      /* يثبت في الشاشة مهما تعمل scroll */
+    top: 20px;            /* المسافة من فوق */
+    right: 20px;          /* المسافة من اليمين */
+    background-color: #026b6b; /* لون أزرق جميل */
+    color: white;         /* لون الخط */
+    padding: 10px 20px;   /* مساحة داخلية للزرار */
+    text-decoration: none; /* شيل الخط تحت النص */
+    border-radius: 5px;   /* حواف دائرية */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3); /* ظل خفيف */
+    transition: 0.3s;     /* تأثير بسيط */
+}
+
+.home-button:hover {
+    background-color: #5d0101c0; /* لما تمرر الماوس يتغير اللون */
+    transform: scale(1.05);    /* يكبر شوية */
+}

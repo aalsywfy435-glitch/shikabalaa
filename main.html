@@ -1,0 +1,21 @@
+<audio id="bg-music" src="d:\Ultras White Knights 07 - يا ليالي عودي تاني بالأمجاد - (320 Kbps).mp3" loop></audio>
+
+<script>
+var music = document.getElementById("bg-music");
+
+if(localStorage.getItem("musicPlaying") == "true"){
+    music.play();
+}
+
+function playMusic(){
+    music.play();
+    localStorage.setItem("musicPlaying", "true");
+}
+</script>
+
+<iframe src="" id="page" width="100%" height="600px"></iframe>
+
+<button onclick="document.getElementById('page').src='memories.html'">Home</button>
+<button onclick="document.getElementById('page').src='photos.html'">About</button>
+<button onclick="document.getElementById('page').src='contact.html'">Gallery</button>
+<button onclick="document.getElementById('page').src='goals.html'">Gallery</button>

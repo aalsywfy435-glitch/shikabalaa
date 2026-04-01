@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0a;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 40px;
+  width: 100%;
+  max-width: 1400px;
+  perspective: 1500px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  background: #111;
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 25px;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: brightness(0.85);
+  z-index: 1;
+  position: relative;
+  object-fit: contain;
+  background: #111;
+}
+
+.logo {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #0ff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  border-radius: 50%;
+  background: radial-gradient(circle, cyan, magenta, yellow, transparent);
+  opacity: 0.7;
+  z-index: 0;
+  animation: glowMove 5s infinite alternate ease-in-out;
+}
+
+.card:hover, .card.active {
+  transform: scale(1.08);
+  box-shadow: 0 0 70px rgba(0,255,255,0.9), 0 0 150px rgba(255,0,255,0.6);
+}
+
+.card:hover img, .card.active img {
+  transform: scale(1.15) rotateX(0deg) rotateY(0deg);
+  filter: brightness(1);
+}
+
+.card .particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: linear-gradient(45deg, cyan, magenta, yellow);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.8;
+  animation: particleMove 2s infinite linear;
+}
+
+@keyframes particleMove {
+  0% { transform: translate(0,0) scale(0.5); opacity: 1; }
+  50% { transform: translate(calc(50px - 25px), calc(-50px + 25px)) scale(1); opacity: 0.6; }
+  100% { transform: translate(0,0) scale(0.5); opacity: 0; }
+}
+
+@keyframes glowMove {
+  0% { transform: translate(0,0) scale(1); }
+  20% { transform: translate(10px, -10px) scale(1.05); }
+  40% { transform: translate(-10px, 10px) scale(1.1); }
+  60% { transform: translate(15px, -15px) scale(1.05); }
+  80% { transform: translate(-15px, 15px) scale(1.1); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@media (hover: none) {
+  .card:active {
+    transform: scale(1.08);
+    box-shadow: 0 0 60px rgba(0,255,255,0.9), 0 0 120px rgba(255,0,255,0.6);
+  }
+  .card:active img {
+    transform: scale(1.15);
+    filter: brightness(1);
+  }
+}
+.home-button {
+    position: fixed;      /* يثبت في الشاشة مهما تعمل scroll */
+    top: 20px;            /* المسافة من فوق */
+    right: 20px;          /* المسافة من اليمين */
+    background-color: #026b6b; /* لون أزرق جميل */
+    color: white;         /* لون الخط */
+    padding: 10px 20px;   /* مساحة داخلية للزرار */
+    text-decoration: none; /* شيل الخط تحت النص */
+    border-radius: 5px;   /* حواف دائرية */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3); /* ظل خفيف */
+    transition: 0.3s;     /* تأثير بسيط */
+}
+
+.home-button:hover {
+    background-color: #5d0101c0; /* لما تمرر الماوس يتغير اللون */
+    transform: scale(1.05);    /* يكبر شوية */
+}

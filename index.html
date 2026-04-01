@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>shikabala ! ahmed mohamed</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<script src="js/start.js"></script>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo">shikabala</a>
+            <ul>
+                <li><a href="index.html" class="nav-link active">الصفحه الرئيسية</a></li>
+                <li><a href="memories.html" class="nav-link">الزكريات</a></li>
+                <li><a href="photos.html" class="nav-link">صور</a></li>
+                <li><a href="contant.html" class="nav-link">خدمه العملاء</a></li>
+            </ul>
+        </header>
+
+        <div class="content">
+            <h2>shika</h2>
+            <p>Mahmoud Abdel Razek Shikabala
+محمود عبد الرازق شيكابالا هو لاعب كرة قدم مصري وأحد أساطير
+نادي الزمالك
+يلعب في مركز صانع الألعاب والجناح، ويتميز بالمهارة العالية والمراوغات والتسديدات القوية، ويُعرف بلقب الأباتشي.
+بدأ مسيرته في الزمالك واحترف فترة في أوروبا ثم عاد وأصبح قائد الفريق، وحقق مع الزمالك العديد من البطولات مثل الدوري وكأس مصر والكونفدرالية الإفريقية.
+ويُعتبر من أكثر اللاعبين شعبية بين جماهير الزمالك</p>
+            <a href="shikabala.html" class="more-btn">..المزيد</a>
+        </div>
+    </div>
+    <audio id="bg-music" src="d:\فيديو كليب بطل القصة  - إهداء لكل جماهير نادي الزمالك _ Batal Elqessa - Video clip - Zamalek club - (320 Kbps).mp3" autoplay loop></audio>
+
+    <script>
+let music = document.getElementById("bg-music");
+
+// لما الصفحة تفتح يرجع يكمل من نفس الوقت
+window.onload = function() {
+    let time = localStorage.getItem("musicTime");
+    if(time){
+        music.currentTime = time;
+    }
+    music.play();
+};
+
+// كل شوية يحفظ وقت الأغنية
+setInterval(function(){
+    localStorage.setItem("musicTime", music.currentTime);
+}, 1000);
+
+// لما تسيب الصفحة
+window.onbeforeunload = function(){
+    localStorage.setItem("musicTime", music.currentTime);
+};
+</script>
+</body>
+
+</html>
